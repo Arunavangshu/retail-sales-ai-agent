@@ -1,0 +1,38 @@
+features:
+  categorical:
+    - store_nbr
+    - family
+    - city
+    - state
+    - type
+    - cluster
+  numeric:
+    - onpromotion
+    - transactions
+    - transactions_missing
+    - stores_in_state
+    - stores_in_city
+    - stores_in_cluster
+    - store_age_days
+    - dcoilwtico
+    - oil_roll_7
+    - oil_trend_7
+    - days_since_last_payday
+    - days_to_next_payday
+    - days_since_earthquake
+    - is_earthquake_day
+    - is_earthquake_recovery_30d
+    - is_earthquake_recovery_90d
+    - is_holiday
+    - is_event_day
+    - is_makeup_workday
+    - is_1st_jan
+    - dow
+    - month
+    - day
+    - weekofyear
+    - is_weekend
+    - hist_last_sales
+    - hist_mean_7
+    - hist_mean_28
+    - hist_trend_7_28

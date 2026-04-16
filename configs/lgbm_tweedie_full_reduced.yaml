@@ -1,0 +1,31 @@
+project:
+  name: retail-sales-ai-agent
+  random_state: 42
+
+paths:
+  raw_data_dir: ./data/raw
+  processed_data_dir: ./data/processed
+  artifacts_dir: ./artifacts
+  memory_path: ./memory/agent_memory.jsonl
+
+training:
+  model_type: lightgbm
+  lgbm_objective: tweedie
+  lgbm_tweedie_variance_power: 1.3
+  enable_zero_correction: true
+  zero_prob_threshold: 0.62
+  zero_shrink_factor: 0.12
+  validation_days: 30
+  n_estimators: 320
+  max_depth: 14
+  min_samples_leaf: 3
+  exclude_numeric_features:
+    - is_makeup_workday
+    - is_earthquake_day
+    - is_earthquake_recovery_90d
+    - transactions_missing
+    - is_earthquake_recovery_30d
+    - stores_in_city
+    - is_1st_jan
+    - dcoilwtico
+    - is_event_day

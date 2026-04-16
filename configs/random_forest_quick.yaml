@@ -1,0 +1,17 @@
+project:
+  name: retail-sales-ai-agent
+  random_state: 42
+
+paths:
+  raw_data_dir: ./data/raw
+  processed_data_dir: ./data/processed
+  artifacts_dir: ./artifacts
+  memory_path: ./memory/agent_memory.jsonl
+
+training:
+  model_type: random_forest
+  validation_days: 30
+  n_estimators: 30
+  max_depth: 12
+  min_samples_leaf: 4
+  max_train_rows: 180000
