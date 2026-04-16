@@ -7,6 +7,7 @@ import pandas as pd
 import typer
 from rich import print
 
+from retail_sales_agent.agent import RetailSalesAgent
 from retail_sales_agent.agent.memory import AgentMemoryStore, summarize_memory
 from retail_sales_agent.agent.recommender import build_agent_report
 from retail_sales_agent.analysis.eda import run_full_eda
@@ -75,6 +76,39 @@ def eda(config: str = "configs/base.yaml") -> None:
     print("[green]EDA complete[/green]")
     for key, value in outputs.items():
         print(f"- {key}: {value}")
+
+
+@app.command("agent")
+def run_agent(
+    config: str = "configs/base.yaml",
+    train_first: bool = False,
+    enable_event_adjustments: bool = True,
+) -> None:
+    """Run the simple AI agent end-to-end."""
+    agent = RetailSalesAgent(config)
+    result = agent.run(train_first=train_first, enable_event_adjustments=enable_event_adjustments)
+
+    print("[green]Agent run complete[/green]")
+    print(f"- submission_path: {result['forecast']['submission_path']}")
+
+    if result["forecast"]["training_metrics"] is not None:
+        print("[cyan]Training metrics[/cyan]")
+        print(json.dumps(result["forecast"]["training_metrics"], indent=2))
+
+    print("[cyan]Explanations[/cyan]")
+    for line in result["explanations"]:
+        print(f"- {line}")
+
+    print("[cyan]Recommendations[/cyan]")
+    for line in result["recommendations"]:
+        print(f"- {line}")
+
+    if result["event_adjustments"] is not None:
+        print("[cyan]Event adjustments[/cyan]")
+        print(json.dumps(result["event_adjustments"], indent=2))
+
+    print("[cyan]Memory summary[/cyan]")
+    print(json.dumps(result["memory_summary"], indent=2))
 
 
 if __name__ == "__main__":

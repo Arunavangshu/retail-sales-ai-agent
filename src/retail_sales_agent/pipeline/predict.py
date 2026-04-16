@@ -32,7 +32,19 @@ def run_inference(config_path: str | Path = "configs/base.yaml") -> Path:
     submission_path = cfg.artifacts_dir / "submission.csv"
     submission.to_csv(submission_path, index=False)
 
-    detail = test_features[["id", "date", "store_nbr", "family", "onpromotion"]].copy()
+    detail_cols = [
+        "id",
+        "date",
+        "store_nbr",
+        "family",
+        "onpromotion",
+        "is_holiday",
+        "is_event_day",
+        "is_makeup_workday",
+        "is_weekend",
+    ]
+    available_cols = [c for c in detail_cols if c in test_features.columns]
+    detail = test_features[available_cols].copy()
     detail["sales_pred"] = preds
     detail.to_csv(cfg.artifacts_dir / "test_predictions_detailed.csv", index=False)
 

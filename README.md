@@ -89,6 +89,81 @@ python scripts/run_ablation.py --config configs/base.yaml --sample-frac 0.2
 python scripts/tune_and_diagnose.py
 ```
 
+Run simple end-to-end Agent flow (forecast + explain + recommend + memory):
+
+```bash
+retail-agent agent --config configs/lgbm_tweedie_full_reduced.yaml
+```
+
+If you want the Agent to retrain before forecasting:
+
+```bash
+retail-agent agent --config configs/lgbm_tweedie_full_reduced.yaml --train-first
+```
+
+If you want to run without event-based adjustment:
+
+```bash
+retail-agent agent --config configs/lgbm_tweedie_full_reduced.yaml --no-enable-event-adjustments
+```
+
+## Simple Agent Learning Guide
+
+This project now has a very simple Agent orchestrator in `src/retail_sales_agent/agent/simple_agent.py`.
+
+The Agent is intentionally minimal and built from 5 clear steps:
+
+1. **Forecast sales**
+	- Uses the trained model to create predictions and submission artifacts.
+	- Method: `forecast_sales()`
+
+2. **Explain trends**
+	- Reads prediction details + feature importance.
+	- Produces plain-language explanations for why demand may be moving.
+	- Method: `explain_trends()`
+
+3. **Recommend pricing & promotions**
+	- Generates practical strategy suggestions from forecast patterns.
+	- Implemented inside `build_agent_report()` from recommender module.
+
+4. **Apply simple event-based adjustments**
+	- Applies small multipliers for holiday/event/makeup-workday/promo-weekend conditions.
+	- Writes `submission_event_adjusted.csv` for easy comparison with the base forecast.
+	- Method: `apply_event_adjustments()`
+
+5. **Learn over time (memory)**
+	- Stores each run's outputs in local memory (`memory/agent_memory.jsonl`).
+	- Summarizes repeated recommendation patterns.
+	- Method: `learn_from_run()`
+
+You can think of this Agent loop as:
+
+`Perceive (forecast) -> Reason (explain) -> Act (recommend + adjust) -> Learn (memory)`
+
+## Suggested Learning References
+
+1. **Google Agent Whitepaper (practical concepts)**
+	- https://www.kaggle.com/whitepaper-agent-companion
+
+2. **OpenAI Prompt Engineering Guide**
+	- https://platform.openai.com/docs/guides/prompt-engineering
+
+3. **Microsoft AutoGen (multi-agent patterns)**
+	- https://microsoft.github.io/autogen/
+
+4. **LangChain Agent Concepts**
+	- https://python.langchain.com/docs/concepts/agents/
+
+5. **ReAct Paper (reasoning + acting pattern)**
+	- https://arxiv.org/abs/2210.03629
+
+Learning order recommendation:
+
+1. Understand the simple orchestrator in this repo first.
+2. Add one new tool capability (for example, weather/event data fetch).
+3. Add evaluation for recommendation quality.
+4. Move to multi-agent frameworks only after the single-agent loop is stable.
+
 ## Make Targets
 
 ```bash
