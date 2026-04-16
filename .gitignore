@@ -21,6 +21,10 @@ data/processed/*
 !data/processed/.gitkeep
 artifacts/*
 !artifacts/.gitkeep
+!artifacts/eda/
+!artifacts/eda/eda_report.md
+!artifacts/eda/figures/
+!artifacts/eda/figures/**
 logs/*
 !logs/.gitkeep
 memory/*
